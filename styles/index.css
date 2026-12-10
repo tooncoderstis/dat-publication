@@ -1,0 +1,62 @@
+:root {
+  --page-w: 419.64pt;
+  --page-h: 595.32pt;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+.slidev-page,
+.slidev-layout {
+  margin: 0;
+  padding: 0 !important;
+  background: #fff;
+}
+
+.slidev-layout {
+  height: 100%;
+}
+
+.slidev-page {
+  overflow: hidden;
+}
+
+.slide-canvas {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  position: relative;
+}
+
+.page-pt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--page-w);
+  height: var(--page-h);
+  background: #fff;
+  overflow: hidden;
+  color: #000;
+  font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+}
+
+.static-span {
+  position: absolute;
+  white-space: pre;
+  line-height: 1;
+}
+
+.static-image {
+  position: absolute;
+  display: block;
+}

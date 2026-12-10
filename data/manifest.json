@@ -1,0 +1,1097 @@
+{
+  "kecamatan": "Taba Penanjung",
+  "id_kecamatan": "1709030",
+  "tahun": 2025,
+  "edisi": 2026,
+  "pages": [
+    {
+      "pdf": 1,
+      "type": "static"
+    },
+    {
+      "pdf": 2,
+      "type": "static"
+    },
+    {
+      "pdf": 3,
+      "type": "static"
+    },
+    {
+      "pdf": 4,
+      "type": "static"
+    },
+    {
+      "pdf": 5,
+      "type": "static"
+    },
+    {
+      "pdf": 6,
+      "type": "static"
+    },
+    {
+      "pdf": 7,
+      "type": "static"
+    },
+    {
+      "pdf": 8,
+      "type": "static"
+    },
+    {
+      "pdf": 9,
+      "type": "static"
+    },
+    {
+      "pdf": 10,
+      "type": "static"
+    },
+    {
+      "pdf": 11,
+      "type": "static"
+    },
+    {
+      "pdf": 12,
+      "type": "static"
+    },
+    {
+      "pdf": 13,
+      "type": "static"
+    },
+    {
+      "pdf": 14,
+      "type": "static"
+    },
+    {
+      "pdf": 15,
+      "type": "static"
+    },
+    {
+      "pdf": 16,
+      "type": "static"
+    },
+    {
+      "pdf": 17,
+      "type": "static"
+    },
+    {
+      "pdf": 18,
+      "type": "static"
+    },
+    {
+      "pdf": 19,
+      "type": "static"
+    },
+    {
+      "pdf": 20,
+      "type": "static"
+    },
+    {
+      "pdf": 21,
+      "type": "static"
+    },
+    {
+      "pdf": 22,
+      "type": "static"
+    },
+    {
+      "pdf": 23,
+      "type": "static"
+    },
+    {
+      "pdf": 24,
+      "type": "static"
+    },
+    {
+      "pdf": 25,
+      "type": "static"
+    },
+    {
+      "pdf": 26,
+      "type": "static"
+    },
+    {
+      "pdf": 27,
+      "type": "static"
+    },
+    {
+      "pdf": 28,
+      "type": "static"
+    },
+    {
+      "pdf": 29,
+      "type": "static"
+    },
+    {
+      "pdf": 30,
+      "type": "static"
+    },
+    {
+      "pdf": 31,
+      "type": "static"
+    },
+    {
+      "pdf": 32,
+      "type": "static"
+    },
+    {
+      "pdf": 33,
+      "type": "table",
+      "table": "1.1",
+      "part": 0,
+      "printed": 7,
+      "chapter": "GEOGRAFI",
+      "chapter_en": "GEOGRAPHY",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 34,
+      "type": "table",
+      "table": "1.2",
+      "part": 0,
+      "printed": 8,
+      "chapter": "GEOGRAFI",
+      "chapter_en": "GEOGRAPHY",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 35,
+      "type": "table",
+      "table": "1.3",
+      "part": 0,
+      "printed": 9,
+      "chapter": "GEOGRAFI",
+      "chapter_en": "GEOGRAPHY",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 36,
+      "type": "static"
+    },
+    {
+      "pdf": 37,
+      "type": "static"
+    },
+    {
+      "pdf": 38,
+      "type": "static"
+    },
+    {
+      "pdf": 39,
+      "type": "static"
+    },
+    {
+      "pdf": 40,
+      "type": "static"
+    },
+    {
+      "pdf": 41,
+      "type": "static"
+    },
+    {
+      "pdf": 42,
+      "type": "static"
+    },
+    {
+      "pdf": 43,
+      "type": "static"
+    },
+    {
+      "pdf": 44,
+      "type": "table",
+      "table": "2.1.1",
+      "part": 0,
+      "printed": 18,
+      "chapter": "PEMERINTAHAN",
+      "chapter_en": "GOVERNMENT",
+      "section": "2.1  WILAYAH ADMINISTRATIF/ADMINISTRATIVE AREA",
+      "section_heading": "2.1  WILAYAH ADMINISTRATIF/ADMINISTRATIVE AREA",
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 45,
+      "type": "table",
+      "table": "2.1.2",
+      "part": 0,
+      "printed": 19,
+      "chapter": "PEMERINTAHAN",
+      "chapter_en": "GOVERNMENT",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 46,
+      "type": "table",
+      "table": "2.1.3",
+      "part": 0,
+      "printed": 20,
+      "chapter": "PEMERINTAHAN",
+      "chapter_en": "GOVERNMENT",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 47,
+      "type": "table",
+      "table": "2.1.4",
+      "part": 0,
+      "printed": 21,
+      "chapter": "PEMERINTAHAN",
+      "chapter_en": "GOVERNMENT",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 48,
+      "type": "table",
+      "table": "2.1.5",
+      "part": 0,
+      "printed": 22,
+      "chapter": "PEMERINTAHAN",
+      "chapter_en": "GOVERNMENT",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 49,
+      "type": "table",
+      "table": "2.2.1",
+      "part": 0,
+      "printed": 23,
+      "chapter": "PEMERINTAHAN",
+      "chapter_en": "GOVERNMENT",
+      "section": "2.2  SUMBER DAYA MANUSIA/HUMAN RESOURCES",
+      "section_heading": "2.2  SUMBER DAYA MANUSIA/HUMAN RESOURCES",
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 50,
+      "type": "table",
+      "table": "2.2.1",
+      "part": 1,
+      "printed": 24,
+      "chapter": "PEMERINTAHAN",
+      "chapter_en": "GOVERNMENT",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": true
+    },
+    {
+      "pdf": 51,
+      "type": "table",
+      "table": "2.2.2",
+      "part": 0,
+      "printed": 25,
+      "chapter": "PEMERINTAHAN",
+      "chapter_en": "GOVERNMENT",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 52,
+      "type": "static"
+    },
+    {
+      "pdf": 53,
+      "type": "static"
+    },
+    {
+      "pdf": 54,
+      "type": "static"
+    },
+    {
+      "pdf": 55,
+      "type": "static"
+    },
+    {
+      "pdf": 56,
+      "type": "static"
+    },
+    {
+      "pdf": 57,
+      "type": "static"
+    },
+    {
+      "pdf": 58,
+      "type": "static"
+    },
+    {
+      "pdf": 59,
+      "type": "static"
+    },
+    {
+      "pdf": 60,
+      "type": "static"
+    },
+    {
+      "pdf": 61,
+      "type": "table",
+      "table": "3.1",
+      "part": 0,
+      "printed": 35,
+      "chapter": "PENDUDUK",
+      "chapter_en": "POPULATION",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 62,
+      "type": "table",
+      "table": "3.1",
+      "part": 1,
+      "printed": 36,
+      "chapter": "PENDUDUK",
+      "chapter_en": "POPULATION",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": true
+    },
+    {
+      "pdf": 63,
+      "type": "table",
+      "table": "3.2",
+      "part": 0,
+      "printed": 37,
+      "chapter": "PENDUDUK",
+      "chapter_en": "POPULATION",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 64,
+      "type": "static"
+    },
+    {
+      "pdf": 65,
+      "type": "static"
+    },
+    {
+      "pdf": 66,
+      "type": "static"
+    },
+    {
+      "pdf": 67,
+      "type": "static"
+    },
+    {
+      "pdf": 68,
+      "type": "static"
+    },
+    {
+      "pdf": 69,
+      "type": "static"
+    },
+    {
+      "pdf": 70,
+      "type": "static"
+    },
+    {
+      "pdf": 71,
+      "type": "table",
+      "table": "4.1.1",
+      "part": 0,
+      "printed": 45,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": "4.1  PENDIDIKAN/EDUCATION",
+      "section_heading": "4.1  PENDIDIKAN/EDUCATION",
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 72,
+      "type": "table",
+      "table": "4.1.1",
+      "part": 1,
+      "printed": 46,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": true
+    },
+    {
+      "pdf": 73,
+      "type": "table",
+      "table": "4.1.2",
+      "part": 0,
+      "printed": 47,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 74,
+      "type": "table",
+      "table": "4.1.2",
+      "part": 1,
+      "printed": 48,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": true
+    },
+    {
+      "pdf": 75,
+      "type": "table",
+      "table": "4.1.3",
+      "part": 0,
+      "printed": 49,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 76,
+      "type": "table",
+      "table": "4.1.3",
+      "part": 1,
+      "printed": 50,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": true
+    },
+    {
+      "pdf": 77,
+      "type": "table",
+      "table": "4.1.4",
+      "part": 0,
+      "printed": 51,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 78,
+      "type": "table",
+      "table": "4.1.4",
+      "part": 1,
+      "printed": 52,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": true
+    },
+    {
+      "pdf": 79,
+      "type": "table",
+      "table": "4.2.1",
+      "part": 0,
+      "printed": 53,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": "4.2  KESEHATAN/HEALTH",
+      "section_heading": "4.2  KESEHATAN/HEALTH",
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 80,
+      "type": "table",
+      "table": "4.2.2",
+      "part": 0,
+      "printed": 54,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 81,
+      "type": "table",
+      "table": "4.2.3",
+      "part": 0,
+      "printed": 55,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 82,
+      "type": "table",
+      "table": "4.2.4",
+      "part": 0,
+      "printed": 56,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 83,
+      "type": "table",
+      "table": "4.2.5",
+      "part": 0,
+      "printed": 57,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 84,
+      "type": "table",
+      "table": "4.3.1",
+      "part": 0,
+      "printed": 58,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": "4.3  PERUMAHAN DAN LINGKUNGAN/HOUSING AND ENVIRONMENT",
+      "section_heading": "4.3  PERUMAHAN DAN LINGKUNGAN/HOUSING AND ENVIRONMENT",
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 85,
+      "type": "table",
+      "table": "4.3.2",
+      "part": 0,
+      "printed": 59,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 86,
+      "type": "table",
+      "table": "4.3.2",
+      "part": 1,
+      "printed": 60,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": true
+    },
+    {
+      "pdf": 87,
+      "type": "table",
+      "table": "4.3.3",
+      "part": 0,
+      "printed": 61,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 88,
+      "type": "table",
+      "table": "4.4.1",
+      "part": 0,
+      "printed": 62,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": "4.4  SOSIAL LAINNYA/RELIGION AND OTHER SOCIAL AFFAIRS",
+      "section_heading": "4.4  SOSIAL LAINNYA/RELIGION AND OTHER SOCIAL AFFAIRS",
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 89,
+      "type": "table",
+      "table": "4.4.2",
+      "part": 0,
+      "printed": 63,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 90,
+      "type": "table",
+      "table": "4.4.3",
+      "part": 0,
+      "printed": 64,
+      "chapter": "SOSIAL DAN KESEJAHTERAAN RAKYAT",
+      "chapter_en": "SOCIAL AND WELFARE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 91,
+      "type": "static"
+    },
+    {
+      "pdf": 92,
+      "type": "static"
+    },
+    {
+      "pdf": 93,
+      "type": "static"
+    },
+    {
+      "pdf": 94,
+      "type": "static"
+    },
+    {
+      "pdf": 95,
+      "type": "static"
+    },
+    {
+      "pdf": 96,
+      "type": "static"
+    },
+    {
+      "pdf": 97,
+      "type": "static"
+    },
+    {
+      "pdf": 98,
+      "type": "static"
+    },
+    {
+      "pdf": 99,
+      "type": "static"
+    },
+    {
+      "pdf": 100,
+      "type": "static"
+    },
+    {
+      "pdf": 101,
+      "type": "static"
+    },
+    {
+      "pdf": 102,
+      "type": "table",
+      "table": "5.1",
+      "part": 0,
+      "printed": 76,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 103,
+      "type": "table",
+      "table": "5.1",
+      "part": 1,
+      "printed": 77,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": true
+    },
+    {
+      "pdf": 104,
+      "type": "table",
+      "table": "5.2",
+      "part": 0,
+      "printed": 78,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 105,
+      "type": "table",
+      "table": "5.2",
+      "part": 1,
+      "printed": 79,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": true
+    },
+    {
+      "pdf": 106,
+      "type": "table",
+      "table": "5.3",
+      "part": 0,
+      "printed": 80,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 107,
+      "type": "table",
+      "table": "5.4",
+      "part": 0,
+      "printed": 81,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 108,
+      "type": "table",
+      "table": "5.5",
+      "part": 0,
+      "printed": 82,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 109,
+      "type": "table",
+      "table": "5.6",
+      "part": 0,
+      "printed": 83,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 110,
+      "type": "table",
+      "table": "5.7",
+      "part": 0,
+      "printed": 84,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 111,
+      "type": "table",
+      "table": "5.7",
+      "part": 1,
+      "printed": 85,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": true
+    },
+    {
+      "pdf": 112,
+      "type": "table",
+      "table": "5.8",
+      "part": 0,
+      "printed": 86,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 113,
+      "type": "table",
+      "table": "5.9",
+      "part": 0,
+      "printed": 87,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 114,
+      "type": "table",
+      "table": "5.10",
+      "part": 0,
+      "printed": 88,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 115,
+      "type": "table",
+      "table": "5.11",
+      "part": 0,
+      "printed": 89,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 116,
+      "type": "table",
+      "table": "5.12",
+      "part": 0,
+      "printed": 90,
+      "chapter": "PERTANIAN",
+      "chapter_en": "AGRICULTURE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 117,
+      "type": "static"
+    },
+    {
+      "pdf": 118,
+      "type": "static"
+    },
+    {
+      "pdf": 119,
+      "type": "static"
+    },
+    {
+      "pdf": 120,
+      "type": "static"
+    },
+    {
+      "pdf": 121,
+      "type": "static"
+    },
+    {
+      "pdf": 122,
+      "type": "static"
+    },
+    {
+      "pdf": 123,
+      "type": "static"
+    },
+    {
+      "pdf": 124,
+      "type": "static"
+    },
+    {
+      "pdf": 125,
+      "type": "table",
+      "table": "6.1.1",
+      "part": 0,
+      "printed": 99,
+      "chapter": "PARIWISATA, TRANSPORTASI, DAN KOMUNIKASI",
+      "chapter_en": "TOURISM, TRANSPORTATION, AND COMMUNICATION",
+      "section": "6.1  PARIWISATA/TOURISM",
+      "section_heading": "6.1  PARIWISATA/TOURISM",
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 126,
+      "type": "table",
+      "table": "6.2.1",
+      "part": 0,
+      "printed": 100,
+      "chapter": "PARIWISATA, TRANSPORTASI, DAN KOMUNIKASI",
+      "chapter_en": "TOURISM, TRANSPORTATION, AND COMMUNICATION",
+      "section": "6.2  TRANSPORTASI/TRANSPORTATION",
+      "section_heading": "6.2  TRANSPORTASI/TRANSPORTATION",
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 127,
+      "type": "table",
+      "table": "6.3.1",
+      "part": 0,
+      "printed": 101,
+      "chapter": "PARIWISATA, TRANSPORTASI, DAN KOMUNIKASI",
+      "chapter_en": "TOURISM, TRANSPORTATION, AND COMMUNICATION",
+      "section": "6.3  KOMUNIKASI/COMMUNICATION",
+      "section_heading": "6.3  KOMUNIKASI/COMMUNICATION",
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 128,
+      "type": "table",
+      "table": "6.3.2",
+      "part": 0,
+      "printed": 102,
+      "chapter": "PARIWISATA, TRANSPORTASI, DAN KOMUNIKASI",
+      "chapter_en": "TOURISM, TRANSPORTATION, AND COMMUNICATION",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 129,
+      "type": "table",
+      "table": "6.3.3",
+      "part": 0,
+      "printed": 103,
+      "chapter": "PARIWISATA, TRANSPORTASI, DAN KOMUNIKASI",
+      "chapter_en": "TOURISM, TRANSPORTATION, AND COMMUNICATION",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 130,
+      "type": "static"
+    },
+    {
+      "pdf": 131,
+      "type": "static"
+    },
+    {
+      "pdf": 132,
+      "type": "static"
+    },
+    {
+      "pdf": 133,
+      "type": "static"
+    },
+    {
+      "pdf": 134,
+      "type": "static"
+    },
+    {
+      "pdf": 135,
+      "type": "static"
+    },
+    {
+      "pdf": 136,
+      "type": "static"
+    },
+    {
+      "pdf": 137,
+      "type": "static"
+    },
+    {
+      "pdf": 138,
+      "type": "table",
+      "table": "7.1",
+      "part": 0,
+      "printed": 112,
+      "chapter": "PERBANKAN, KOPERASI, DAN PERDAGANGAN",
+      "chapter_en": "BANKING, COOPERATIVE, AND TRADE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 139,
+      "type": "table",
+      "table": "7.2",
+      "part": 0,
+      "printed": 113,
+      "chapter": "PERBANKAN, KOPERASI, DAN PERDAGANGAN",
+      "chapter_en": "BANKING, COOPERATIVE, AND TRADE",
+      "section": null,
+      "section_heading": null,
+      "parity": "odd",
+      "continuation": false
+    },
+    {
+      "pdf": 140,
+      "type": "table",
+      "table": "7.3",
+      "part": 0,
+      "printed": 114,
+      "chapter": "PERBANKAN, KOPERASI, DAN PERDAGANGAN",
+      "chapter_en": "BANKING, COOPERATIVE, AND TRADE",
+      "section": null,
+      "section_heading": null,
+      "parity": "even",
+      "continuation": false
+    },
+    {
+      "pdf": 141,
+      "type": "static"
+    },
+    {
+      "pdf": 142,
+      "type": "static"
+    },
+    {
+      "pdf": 143,
+      "type": "static"
+    },
+    {
+      "pdf": 144,
+      "type": "static"
+    }
+  ]
+}

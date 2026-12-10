@@ -1,0 +1,37 @@
+# dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# builds
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# runtime & generated pipeline
+data/php-output*.html
+data/php-render.err
+data/php-cache.json
+data/php-queries.json
+reference/page-*.png
+public/ref/page-*.png
+shots/
+.playwright-mcp/
+
+# secrets & local reference
+.env
+.env.*
+!.env.example
+kcda.php
+kcda.local.php
+kecamatan-*-dalam-angka-*.pdf
+
+# logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+scripts/php/kcda_db.php

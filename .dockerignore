@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+dist
+shots
+data/php-output*.html
+data/php-render.err
+data/php-cache.json
+data/php-queries.json
+reference/page-*.png
+.env
+.env.*
+*.log
+kcda.php
+kecamatan-*-dalam-angka-*.pdf
+
+scripts/php/kcda_db.php
