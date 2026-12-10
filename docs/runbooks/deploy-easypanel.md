@@ -1,6 +1,8 @@
 # Runbook — Deploy EasyPanel
 
-Project: `dat-publication` (service web + worker + PostgreSQL). Image dari GHCR. **Tanpa build di server.**
+Target: project EasyPanel `m` (karena pembuatan project `dat-publication` ditolak batas paket)
+dengan service `dat-publication-web`, `dat-publication-worker`, dan `dat-publication-db`.
+Image dari GHCR. **Tanpa build di server.**
 
 ## Prasyarat
 
@@ -12,15 +14,13 @@ Project: `dat-publication` (service web + worker + PostgreSQL). Image dari GHCR.
 ## Alur MCP (utama)
 
 1. `search_procedures` untuk nama prosedur terbaru (jangan menebak).
-2. `listProjectsAndServices` → cek project `dat-publication`.
-3. Bila belum ada:
-   - `createProject` dengan nama `dat-publication`.
-   - `createPostgresService` (simpan kredensial internal).
-4. `createAppService` untuk `web`:
+2. `listProjectsAndServices` → gunakan project `m`.
+3. Buat `dat-publication-db` via `createPostgresService` (simpan kredensial internal).
+4. `createAppService` untuk `dat-publication-web`:
    - source `{ type: "image", image: "ghcr.io/tooncoderstis/dat-publication:<tag>" }`
-   - env: `DATABASE_URL`, `AUTH_SECRET`, `S3_*`, `HUB_*`.
-5. `createAppService` untuk `worker` dari image yang sama, command worker.
-6. `createDomain` untuk web: `dat-publication.<wildcard-domain>`, port 3000, HTTPS.
+   - env: `DATABASE_URL`, `AUTH_SECRET`, `S3_*`, `HUB_*`, `CHROMIUM_PATH=/usr/bin/chromium`.
+5. `createAppService` untuk `dat-publication-worker` dari image yang sama, command `npm run worker`.
+6. `createDomain` untuk web: `dat-publication.hgteop.easypanel.host`, port 3000, HTTPS.
 7. Deploy web + worker.
 8. Verifikasi `GET https://<domain>/api/health` = 200 dan login studio.
 

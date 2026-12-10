@@ -152,3 +152,27 @@ Constraint penting:
 | 5 | Build | Hanya di PC lokal, CI tes saja |
 | 6 | Deploy | EasyPanel pull image GHCR |
 | 7 | Hub | Proyek `dat-publication` |
+
+## 12. Status Implementasi
+
+Legenda: ✅ selesai · 🔄 sebagian · ⬜ belum.
+
+| Modul | Status | Keterangan |
+|---|---|---|
+| Tata kelola, dokumen, ADR, repo, CI, hub | ✅ | Repo publik, CI lulus, hub terhubung |
+| Skema database + migrasi | ✅ | 9 tabel, migrasi Drizzle |
+| Auth email/password + RBAC | ✅ | Session JWT, middleware studio/API |
+| Halaman publik + unduh PDF | ✅ | `/[region]/[year]`, hanya status published |
+| Impor baseline 144 halaman + 47 tabel | ✅ | DB lokal terisi dan tervalidasi |
+| Validasi tabel sebelum ekspor | ✅ | 47 lengkap, ekspor diblokir bila kosong/kurang |
+| Studio daftar/detail publikasi | ✅ | Termasuk aksi ekspor/terbitkan |
+| Editor kanvas + upload S3 | 🔄 | Editor DOM/CSS, presigned upload; Konva transform belum |
+| Template halaman (parent/child) | 🔄 | Tabel `page_templates` ada; inheritance belum diterapkan |
+| Worker ekspor Slidev | 🔄 | Kode selesai, E2E belum diuji |
+| Build image GHCR | ⬜ | Build lokal terakhir dihentikan; Dockerfile siap |
+| Deploy EasyPanel + domain | ⬜ | Project `dat-publication` kena limit; disepakati project `m` |
+| Env S3 produksi | ⬜ | Bucket siap, nilai env belum diisi |
+| Test route mutasi dengan DB | ⬜ | Test schema/validation/JWT sudah ada |
+| Rotasi kredensial DB lama | ⬜ | Wajib sebelum repo dipakai lebih luas |
+
+Rincian langkah lanjutan ada di [`HANDOFF.md`](HANDOFF.md).

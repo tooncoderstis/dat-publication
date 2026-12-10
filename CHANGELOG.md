@@ -18,6 +18,8 @@ dan [Semantic Versioning](https://semver.org/lang/id/).
 - Halaman publik per kecamatan/tahun dan status validasi tabel.
 - Worker ekspor Slidev berbasis `pg-boss`.
 - Dockerfile, skrip build/push lokal, dan panduan deploy EasyPanel.
+- `HANDOFF.md` berisi status lengkap, blocker, dan langkah lanjutan.
+- Migrasi Drizzle awal dan skrip impor baseline.
 
 ### Changed
 
