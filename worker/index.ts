@@ -23,12 +23,25 @@ async function updateJob(jobId: string, values: Partial<typeof exportJobs.$infer
 
 function runSlidev(output: string) {
   const binary = process.platform === 'win32' ? 'npx.cmd' : 'npx'
+  const args = [
+    'slidev',
+    'export',
+    '--format',
+    'pdf',
+    '--per-slide',
+    '--wait',
+    '200',
+    '--output',
+    output,
+  ]
+  if (process.env.CHROMIUM_PATH) {
+    args.push('--executable-path', process.env.CHROMIUM_PATH)
+  }
   return new Promise<void>((resolve, reject) => {
-    const child = spawn(
-      binary,
-      ['slidev', 'export', '--format', 'pdf', '--per-slide', '--wait', '200', '--output', output],
-      { stdio: 'inherit', env: process.env },
-    )
+    const child = spawn(binary, args, {
+      stdio: 'inherit',
+      env: process.env,
+    })
     const timer = setTimeout(() => {
       child.kill('SIGKILL')
       reject(new Error('Ekspor melewati batas waktu'))
