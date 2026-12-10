@@ -47,12 +47,18 @@ npm run hub:report    # lapor status fase ke hub portofolio
 
 ### Pipeline data baseline
 
+Pipeline ini membutuhkan `kcda.php` dan PDF target yang **tidak disimpan di repo publik**
+(keduanya masuk `.gitignore`). Salin keduanya ke root proyek secara lokal.
+
 ```sh
 npm run data:php      # tabel dari aasadb -> data/php-extract.json
 npm run data:ref      # ekstraksi referensi PDF -> reference/, public/ref/
 npm run pages         # susun slides.md
 npm run publication   # data + pages + export
 ```
+
+Data baseline yang sudah diekstrak (`data/php-extract.json`, `data/manifest.json`) tetap
+dipakai untuk impor studio tanpa perlu akses database sumber.
 
 ## Struktur
 
