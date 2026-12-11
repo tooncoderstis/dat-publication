@@ -1,6 +1,6 @@
 # Build & push image dari PC lokal. JANGAN jalankan di server.
 param(
-  [string]$Image = "ghcr.io/tooncoderstis/dat-publication",
+  [string]$Image = "aasatech/dat-publication",
   [string]$Tag = ""
 )
 

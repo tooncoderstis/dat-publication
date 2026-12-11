@@ -8,6 +8,11 @@ dan [Semantic Versioning](https://semver.org/lang/id/).
 
 ### Added
 
+- Deploy produksi EasyPanel (project `m`): service `dat-publication` (web), `dat-publication-worker` (ekspor), dan `dat-publication-db` (PostgreSQL 17), domain `https://m-dat-publication.hgteop.easypanel.host`. Image `aasatech/dat-publication`, dibangun & dipush dari PC lokal.
+- `ensureBucket()` di `lib/s3.ts`: bucket MinIO dibuat otomatis saat unggah/presign pertama (worker juga memeriksanya ketika start), sehingga ekspor pertama tidak gagal `NoSuchBucket`.
+- Retry ekspor di worker (maks. 3 percobaan) selaras dengan `scripts/render-deck.ps1`.
+- ADR 0007 — discovery produk, registry Docker Hub, project `m`, domain, dan MinIO.
+- Runbook deploy diperbarui dengan hasil aktual (port host 3000 dipakai panel, `createDomain` butuh `id`, `exposePostgresService` untuk migrasi sementara).
 - Renderer ekspor berbasis database: `lib/render.ts` (warisan halaman/induk/template), `lib/deck.ts` (bundel JSON + markdown Slidev), dan `components/DbPage.vue` (halaman statis dan tabel dari snapshot DB).
 - Skrip impor baseline ke `pages.config`: `npm run db:import:baseline` (144 halaman, 52 aset).
 - Template studio: API `/api/studio/templates`, editor template dengan blok dan slot, serta pemilihan template per halaman.

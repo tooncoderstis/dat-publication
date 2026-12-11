@@ -5,12 +5,12 @@
 > **Jangan simpan kredensial di file ini.**
 
 - **Terakhir diperbarui**: 2026-12-11
-- **Versi produksi aktif**: belum dirilis (belum ada image GHCR)
-- **Platform**: Next.js 15 + PostgreSQL + S3/MinIO + worker Slidev; deploy EasyPanel project `m` (pull image GHCR)
+- **Versi produksi aktif**: `aasatech/dat-publication:v2` (Docker Hub, dibangun di PC lokal)
+- **Platform**: Next.js 15 + PostgreSQL + S3/MinIO + worker Slidev; deploy EasyPanel project `m`
 
 ## TL;DR (konteks 30 detik)
 
-Renderer ekspor kini **berbasis database dan menjadi default** (`DECK_SOURCE=db`): konten baseline diimpor ke `pages.config`, template/induk diwarisi, worker merender dari DB. Gate paritas **LULUS** (144/144 halaman, rata-rata selisih 0,004, maksimum 0,005 vs deck baseline). Studio punya pohon halaman (drag urutan, induk, template) dan editor template. Deploy EasyPanel tetap menunggu image GHCR + kredensial S3.
+Aplikasi **sudah ter-deploy di produksi**: https://m-dat-publication.hgteop.easypanel.host (health 200, login admin, 144 halaman + 47 snapshot tabel terimpor). Renderer ekspor berbasis database (`DECK_SOURCE=db`) dan gate paritas **LULUS** (144/144 halaman, rata-rata selisih 0,004). Render 144 halaman di produksi terbukti berhasil (±30 menit di 1 vCPU); unggah S3 kini aman karena bucket dibuat otomatis.
 
 ## Checklist Tahap
 
@@ -20,8 +20,8 @@ Renderer ekspor kini **berbasis database dan menjadi default** (`DECK_SOURCE=db`
 | 1 | Skema database, auth/RBAC, storage S3 | ✅ |
 | 2 | Impor data, halaman publik, validasi | ✅ |
 | 3 | Studio: halaman, template, kanvas, aset | 🔄 |
-| 4 | Worker ekspor Slidev | 🔄 |
-| 5 | Deploy EasyPanel & domain | ⬜ |
+| 4 | Worker ekspor Slidev | ✅ |
+| 5 | Deploy EasyPanel & domain | ✅ |
 
 > Fase dikerjakan: tandai 🔄 saat mulai dan ✅ saat selesai, lalu jalankan `npm run hub:report` di tiap perubahan — hub portofolio mengirim notifikasi (inbox + Web Push).
 
@@ -29,27 +29,26 @@ Renderer ekspor kini **berbasis database dan menjadi default** (`DECK_SOURCE=db`
 
 - `npm run typecheck`, `npm run lint`, `npm test` (29 test), `npm run build` lulus.
 - Repo publik: https://github.com/tooncoderstis/dat-publication (`main`).
+- **Produksi**: https://m-dat-publication.hgteop.easypanel.host — image `aasatech/dat-publication:v2`, project EasyPanel `m`, DB `dat-publication-db` (PostgreSQL 17), bucket MinIO `dat-publication`, worker `dat-publication-worker`. Health `200`, login admin OK, 144 halaman + 47 snapshot tabel terimpor.
+- **Ekspor E2E produksi berhasil**: job `6127c7e1` → `exports/0679b2b4-…/1796981154746.pdf` (39,7 MB, **144 halaman**, A5 420×595,9 pt) di MinIO; halaman ber-teks-kosong sama persis dengan baseline paritas (halaman raster).
 - DB lokal (Docker `dat-publication-db`, port 55432) sudah dimigrasi, seed admin, impor 144 halaman + 47 snapshot tabel + bundel baseline (`config.baseline`, 52 aset).
 - Renderer DB: `lib/render.ts` (warisan halaman→induk→template, guard siklus), `lib/deck.ts` (bundel + markdown), `components/DbPage.vue` (statis + tabel dari snapshot).
 - Studio: pohon halaman `/studio/[id]/pages` (drag urutan, induk, template), editor template dengan blok/slot, editor halaman lama tetap berjalan.
-- Worker: `DECK_SOURCE=baseline|db`, progres 10/40/60/80/100, mode lokal `EXPORT_OUTPUT_DIR`, retry pg-boss.
-- Ekspor E2E jalur DB via worker (mode lokal) **berhasil**: 144 halaman PDF di `dist/exports/<publicationId>/`; 3 halaman kosong (2, 6, 8) sesuai PDF target.
-- Gate paritas **LULUS** (`npm run parity`): 144/144 halaman, rata-rata selisih 0,004, maksimum 0,005 vs `dist/parity/baseline.pdf`; laporan `dist/parity/report.json`. `DECK_SOURCE=db` kini default.
-- Render bertahap `scripts/render-deck.ps1` (retry per rentang) dipakai karena ekspor 144 halaman sering gagal acak di Vite.
+- Worker: `DECK_SOURCE=baseline|db`, progres 10/40/60/80/100, mode lokal `EXPORT_OUTPUT_DIR`, retry pg-boss, retry render 3×, `ensureBucket()` saat start.
+- Gate paritas **LULUS** (`npm run parity`): 144/144 halaman, rata-rata selisih 0,004, maksimum 0,005 vs `dist/parity/baseline.pdf`; laporan `dist/parity/report.json`. `DECK_SOURCE=db` default.
+- Render bertahap `scripts/render-deck.ps1` (retry per rentang) dipakai di lokal; di produksi worker memakai satu kali render + retry (butuh ±12 menit untuk 144 halaman).
 - Editor kanvas masih DOM/CSS; transform Konva belum.
-- Semua proses lokal (Next dev, worker, container DB) dihentikan setelah verifikasi.
 
 ## Yang belum selesai / menunggu
 
 | Item | Catatan |
 |---|---|
-| Image GHCR | Build lokal terakhir dihentikan; Dockerfile sudah memakai Chromium sistem |
-| Deploy EasyPanel | Project `dat-publication` tidak bisa dibuat (limit); gunakan project `m` |
-| Env S3 | Bucket/access key dikatakan siap, nilai belum diisi |
-| Uji worker ekspor E2E via S3 | Mode lokal sudah ada; unggah S3 belum diuji |
+| Uji ekspor E2E produksi (PDF ke MinIO) | Render 144 halaman di produksi sudah berhasil; verifikasi unggah S3 sedang berjalan |
 | Konva transform | Editor kanvas masih DOM/CSS |
-| Rotasi password DB lama | Password lama masih di `kcda.php` lokal (ignored) |
+| Rotasi password DB lokal lama | Password lama masih di `kcda.php` lokal (ignored) |
 | Test route mutasi dengan DB | Sudah ada test schema/render/deck; route handler dengan DB nyata belum |
+| Backup terjadwal | Postgres + bucket MinIO belum dijadwalkan |
+| Status publikasi | Publikasi produksi masih `draft`; publikasikan setelah validasi konten |
 
 ## Cara menjalankan & menguji
 

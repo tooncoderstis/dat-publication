@@ -19,7 +19,7 @@ import {
 import { localArtifactKey, localOutputDir } from '@/lib/artifact'
 import { buildDeckBundle, buildDeckMarkdown } from '@/lib/deck'
 import { EXPORT_QUEUE } from '@/lib/queue'
-import { presignDownload, publicUrl, uploadBuffer } from '@/lib/s3'
+import { presignDownload, publicUrl, uploadBuffer, ensureBucket } from '@/lib/s3'
 
 type ExportPayload = { publicationId: string; jobId: string }
 
@@ -172,7 +172,21 @@ async function handle(payload: ExportPayload) {
       await updateJob(jobId, { progress: 40 })
     }
 
-    await runSlidev(entry, output)
+    const maxAttempts = 3
+    let lastError: Error | null = null
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        await runSlidev(entry, output)
+        lastError = null
+        break
+      } catch (error) {
+        lastError = error instanceof Error ? error : new Error(String(error))
+        console.warn(`[worker] ekspor percobaan ${attempt}/${maxAttempts} gagal:`, lastError.message)
+        if (attempt < maxAttempts) await new Promise((r) => setTimeout(r, 5000))
+      }
+    }
+    if (lastError) throw lastError
+
     await updateJob(jobId, { progress: 80 })
     const pdf = await readFile(output)
 
@@ -216,6 +230,15 @@ async function main() {
   boss.on('error', (error: Error) => console.error('[worker][pg-boss]', error))
   await boss.start()
   await boss.createQueue(EXPORT_QUEUE)
+
+  if (process.env.S3_ENDPOINT && process.env.S3_ACCESS_KEY && process.env.S3_SECRET_KEY) {
+    try {
+      const result = await ensureBucket()
+      console.log(`[worker] bucket ${result.bucket} ${result.created ? 'dibuat' : 'siap'}`)
+    } catch (error) {
+      console.warn('[worker] gagal memastikan bucket:', (error as Error).message)
+    }
+  }
 
   await boss.work<ExportPayload>(EXPORT_QUEUE, async (jobs: Array<{ data: ExportPayload }>) => {
     for (const job of jobs) {
