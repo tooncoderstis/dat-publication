@@ -3,12 +3,14 @@
 Dokumen ini adalah titik masuk untuk sesi berikutnya. Baca ini dulu, lalu `STATUS.md`.
 Semua proses lokal sudah dihentikan agar PC aman dimatikan.
 
-- **Terakhir diperbarui**: 2026-12-11
+- **Terakhir diperbarui**: 2026-12-11 (setelah deploy produksi)
 - **Repo**: https://github.com/tooncoderstis/dat-publication (publik)
 - **Branch**: `main`
-- **Commit terakhir**: `6c5beea` (fix: use system chromium for worker image)
+- **Commit terakhir**: `b0629da` (feat(deploy): deploy produksi EasyPanel project m via image Docker Hub)
 - **Lokal**: `E:\agenthandled\aasa\dat-publication`
-- **Status rilis**: belum ada image GHCR, belum deploy EasyPanel
+- **Produksi**: https://m-dat-publication.hgteop.easypanel.host
+- **Image aktif**: `aasatech/dat-publication:v2` (Docker Hub, dibangun di PC lokal)
+- **Status rilis**: sudah live; publikasi konten masih `draft`
 
 ---
 
@@ -48,10 +50,10 @@ Semua proses lokal sudah dihentikan agar PC aman dimatikan.
 - `worker/index.ts`: `pg-boss`, update status job, menjalankan Slidev CLI, unggah PDF ke S3 atau simpan lokal (`EXPORT_OUTPUT_DIR`).
 - Mendukung `CHROMIUM_PATH` untuk Chromium sistem (Docker).
 - `DECK_SOURCE=baseline|db`: `db` membangun deck dari database (halaman, blok, template, snapshot, aset) dan menjadi **default** sejak gate paritas lulus; `baseline` tersisa sebagai rollback.
-- Diuji end-to-end lokal dengan `DECK_SOURCE=db` + `EXPORT_OUTPUT_DIR` (tanpa S3).
-- Belum diuji dengan bucket S3 nyata.
+- Retry render maksimal 3× dan `ensureBucket()` dipanggil saat worker start.
+- Diuji E2E lokal (`DECK_SOURCE=db` + `EXPORT_OUTPUT_DIR`) **dan produksi** (PDF 144 halaman → bucket MinIO).
 
-### Renderer database (baru)
+### Renderer database
 
 - `scripts/import-baseline.mjs` → `npm run db:import:baseline`: menyalin spans/gambar/raster/geometri tabel dari `reference/pages.json`, `data/pdf-tables.json`, `data/table-layout.json` ke `pages.config`; seed 52 aset `ref/*` sebagai baris `assets`.
 - `lib/render.ts`: resolusi warisan halaman → induk → template, guard siklus, filler `placeholder` dari blok anak.
@@ -61,47 +63,69 @@ Semua proses lokal sudah dihentikan agar PC aman dimatikan.
 - Gate paritas: `scripts/parity-gate.py`, `npm run parity`. Lulus 2026-12-11 (144/144, rata-rata 0,004). `DECK_SOURCE=db` default; rollback `baseline`.
 - Render bertahap: `scripts/render-deck.ps1` + `scripts/merge-pdf.py` (retry per rentang, menggabungkan PDF).
 
+### Produksi (EasyPanel project `m`)
+
+- Web `dat-publication`, worker `dat-publication-worker`, DB `dat-publication-db` (Postgres 17).
+- Domain `https://m-dat-publication.hgteop.easypanel.host`, health 200, login admin OK.
+- Image `aasatech/dat-publication:v2` (Docker Hub), dibangun & dipush dari PC lokal.
+- DB produksi: migrasi + seed + 144 halaman + 47 snapshot + 52 aset.
+- Bucket MinIO `dat-publication`, PDF hasil ekspor diakses via presigned URL.
+- Ekspor E2E produksi: job `6127c7e1` → 144 halaman, 39,7 MB.
+
 ### Verifikasi yang sudah lulus
 
 ```text
 npm run typecheck  ✅
-npm run lint       ✅ (next lint)
-npm test           ✅ 10 test / 3 file
+npm run lint       ✅ (No ESLint warnings or errors)
+npm test           ✅ 29 test / 8 file
 npm run build      ✅
-npm run hub:report ✅
-CI GitHub          ✅ untuk commit 6c1386d
+npm run hub:report ✅ (6 fase, 2 selesai)
+CI GitHub          ✅
+Ekspor E2E prod    ✅ 144 halaman → MinIO
+Health produksi    ✅ /api/health 200
 ```
 
 ---
 
-## 2. Yang belum selesai / blocker
+## 2. Yang sudah selesai vs belum (status per 2026-12-11)
+
+### Sudah selesai
+
+| # | Item | Catatan |
+|---|---|---|
+| 1 | Gate paritas renderer DB | Lulus: 144/144 halaman, rata-rata selisih 0,004, maksimum 0,005. `DECK_SOURCE=db` default; `baseline` rollback. |
+| 2 | Build image lokal | `aasatech/dat-publication:v2` + `latest`, `linux/amd64`, dibangun & dipush dari PC (bukan server). Digest `sha256:cb66af4f…`. |
+| 3 | Deploy EasyPanel | Project `m`: `dat-publication` (web), `dat-publication-worker`, `dat-publication-db` (Postgres 17). |
+| 4 | Domain + HTTPS | https://m-dat-publication.hgteop.easypanel.host — `/api/health` 200. |
+| 5 | DB produksi | Migrasi + seed admin + impor 144 halaman, 47 snapshot tabel, 52 aset. |
+| 6 | S3/MinIO produksi | Bucket `dat-publication` dibuat (juga otomatis via `ensureBucket()`). |
+| 7 | Ekspor E2E produksi | Job `6127c7e1` → PDF **144 halaman** (39,7 MB) di `exports/0679b2b4-…/1796981154746.pdf`; halaman raster identik baseline. |
+| 8 | Login produksi | Admin login OK, `/api/studio/*` menolak tanpa sesi (401). |
+
+### Belum selesai
 
 | # | Item | Status | Catatan |
 |---|---|---|---|
-| 1 | Gate paritas | ✅ | Lulus 2026-12-11: 144/144 halaman, rata-rata selisih 0,004, maksimum 0,005 vs baseline. `DECK_SOURCE=db` jadi default; `baseline` rollback. |
-| 2 | Image GHCR | ❌ | Build lokal sempat gagal karena Playwright download; sudah diganti Chromium sistem. Build terakhir dihentikan atas permintaan pengguna. Belum ada image dipush. |
-| 2 | Deploy EasyPanel | ❌ | `createProject dat-publication` ditolak: batas project tercapai. Pengguna memilih memakai project `m`; service belum dibuat. |
-| 3 | S3 bucket/env | ⚠️ | Pengguna menyatakan bucket + access key siap. Nilai `S3_*` belum diisi ke `.env`/EasyPanel. |
-| 4 | Worker E2E | ❌ | Butuh bucket S3 dan job nyata; belum ada PDF hasil worker. |
-| 5 | Template inheritance | ❌ | `page_templates` sudah ada di DB, tetapi studio belum menerapkan pewarisan template penuh. |
-| 6 | Konva | ⚠️ | Dependency `konva`/`react-konva` terpasang, tetapi kanvas editor masih DOM/CSS; belum transform/drag/rotate. |
-| 7 | Rotasi password DB lama | ❌ | Password lama masih ada di `kcda.php` lokal (di-gitignore). Wajib rotasi sebelum repo digunakan lebih luas. |
-| 8 | Rate limit/MFA | ❌ | Login belum punya rate limit/MFA. |
-| 9 | Ekspor per-publikasi | ⚠️ | Worker masih mengekspor `slides.md` baseline; belum generate deck dari halaman/DB per publikasi. |
-| 10 | Test route mutasi | ⚠️ | Baru test schema/validation/JWT; test handler API dengan DB belum ada. |
+| 1 | Publikasi konten | ⬜ | Publikasi produksi masih `draft`; `/kecamatan-taba-penanjung/2025/pdf` masih 404 sampai di-`publish`. |
+| 2 | Backup terjadwal | ⬜ | Postgres + bucket MinIO belum dijadwalkan. |
+| 3 | Konva transform | ⚠️ | Dependency terpasang; kanvas editor masih DOM/CSS (belum drag/rotate/resize). |
+| 4 | Test route mutasi | ⚠️ | Test schema/render/deck/JWT ada; handler API dengan DB nyata belum. |
+| 5 | Rate limit / MFA | ⬜ | Login belum punya keduanya. |
+| 6 | Rotasi kredensial DB lama | ⬜ | Password lama masih di `kcda.php` lokal (ignored). |
+| 7 | Rollback plan teruji | ⚠️ | `DECK_SOURCE=baseline` tersedia tetapi belum diuji di produksi. |
 
 ---
 
 ## 3. Kondisi proses & mesin saat handoff
 
-Semua dihentikan:
+Semua proses lokal dihentikan agar PC aman dimatikan:
 
-- `next dev` (PID 19376) — stopped.
-- build/push PowerShell (PID 22804) — stopped.
-- Docker container `dat-publication-db` — **stopped** (masih ada, data tersimpan).
-- Tidak ada proses build image yang berjalan.
-
-Docker Desktop boleh dimatikan.
+- Container lokal `dat-publication-db` — **stopped** (data tetap tersimpan di volume).
+- Tidak ada `next dev`, worker lokal, atau proses build/push yang berjalan.
+- Docker Desktop boleh dimatikan.
+- Proses produksi tetap berjalan di server EasyPanel (bukan di PC ini): web, worker, dan DB produksi.
+- Akses DB produksi (port sementara `exposePostgresService`) sudah **ditutup** (`exposedPort: 0`).
+- Tag `/api/health` produksi terakhir: 200.
 
 ---
 
@@ -136,53 +160,47 @@ npm run db:seed
 npm run db:import
 ```
 
-### 4.3 Lanjut build image (lokal)
+### 4.3 Build & push image (lokal, Wajib di PC)
 
 ```powershell
-# pastikan Docker Desktop aktif dan sudah login GHCR
-gh auth token | docker login ghcr.io -u tooncoderstis --password-stdin
+# pastikan Docker Desktop aktif dan sudah login Docker Hub (akun aasatech)
+docker login
 powershell -ExecutionPolicy Bypass -File scripts/build-push.ps1
+# default image: aasatech/dat-publication, tag = git SHA + latest
 ```
 
-Dockerfile sekarang:
-- `npm ci --include=dev` dengan `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`
-- install `chromium` via apt
-- `ENV CHROMIUM_PATH=/usr/bin/chromium`
-- `npm run build`
-- `npm start`
+Dockerfile: `npm ci --include=dev` + `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`,
+install `chromium` via apt, `ENV CHROMIUM_PATH=/usr/bin/chromium`, `npm run build`, `CMD ["npm","start"]`.
 
-Jika build masih gagal, cek layer `apt-get install chromium` dan `npm run build`.
+Catatan: push ke Docker Hub sering terputus di layer besar (`broken pipe`/timeout) —
+ulangi `docker push` beberapa kali; Docker melanjutkan layer yang sudah terkirim.
 
-### 4.4 Deploy EasyPanel (project `m`)
+### 4.4 Deploy / update EasyPanel (project `m`)
 
-Project `dat-publication` tidak bisa dibuat (limit). Gunakan project `m`:
+Service yang sudah ada (jangan buat ulang):
 
-- service web: `dat-publication-web`
-- service worker: `dat-publication-worker`
-- service db: `dat-publication-db`
-- domain: `dat-publication.hgteop.easypanel.host` → web port 3000
-- worker command: `npm run worker`
-- web command: `npm start`
+| Service | Isi |
+|---|---|
+| `dat-publication` | web, image `aasatech/dat-publication:<tag>`, **tanpa port publik** |
+| `dat-publication-worker` | image sama, `deploy.command: npm run worker`, `zeroDowntime: false` |
+| `dat-publication-db` | PostgreSQL 17, db/user `dat_publication` |
+| domain | `m-dat-publication.hgteop.easypanel.host` → port 3000 HTTPS |
 
-Langkah MCP:
+Alur update rilis:
 
-1. `inspectPostgresService` setelah membuat DB untuk mengambil kredensial; host internal `m_dat-publication-db`.
-2. `createAppService` image `ghcr.io/tooncoderstis/dat-publication:<tag>`, env:
-   - `DATABASE_URL=postgresql://<user>:<pass>@m_dat-publication-db:5432/dat_publication`
-   - `AUTH_SECRET=<random 32+>`
-   - `NODE_ENV=production`
-   - `S3_ENDPOINT=https://m-minio.hgteop.easypanel.host`
-   - `S3_REGION=us-east-1`
-   - `S3_BUCKET=dat-publication`
-   - `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `S3_FORCE_PATH_STYLE=true`
-   - `CHROMIUM_PATH=/usr/bin/chromium`
-3. Worker service dari image yang sama, command `npm run worker`, env sama.
-4. `createDomain` web port 3000, HTTPS.
-5. Deploy, cek `GET /api/health`.
-6. Jalankan migrasi/seed/import ke DB produksi (bisa lewat expose port sementara atau one-off job).
-7. Catat tag image di `STATUS.md`.
+1. Build + push lokal (4.3), catat tag.
+2. `updateAppSourceImage` (butuh `execute_destructive`) untuk web dan worker.
+3. `deployAppService` untuk web dan worker.
+4. Cek `GET /api/health` = 200.
 
-Skrip bantu: `node scripts/deploy-easypanel.mjs` (butuh `EASYPANEL_BASE_URL`, `EASYPANEL_API_KEY`).
+Jebakan yang sudah ditemui:
+
+- Port publik 3000 **bentrok** dengan panel EasyPanel → jangan tambahkan port publik.
+- `createDomain` lewat MCP **wajib** menyertakan `id: ""`, jika tidak → HTTP 400.
+- Migrasi DB produksi: `exposePostgresService` (mis. 55434) → jalankan migrasi/seed/impor →
+  **tutup lagi** dengan `exposedPort: 0`.
+- Ekspor 144 halaman di 1 vCPU ±12 menit; `EXPORT_TIMEOUT_MS=2700000` dan worker retry 3×.
+- Bucket MinIO `dat-publication` privat; PDF diakses lewat presigned URL (bukan URL publik langsung).
 
 ---
 
@@ -193,15 +211,19 @@ Skrip bantu: `node scripts/deploy-easypanel.mjs` (butuh `EASYPANEL_BASE_URL`, `E
 | `AGENTS.md` | Aturan kerja agen |
 | `STATUS.md` | Status fase & kondisi terkini |
 | `PRD.md` | Kebutuhan & keputusan produk |
-| `docs/adr/` | 5 keputusan teknis |
+| `docs/adr/` | 7 keputusan teknis (0001–0007) |
+| `docs/runbooks/deploy-easypanel.md` | Runbook deploy aktual (Docker Hub, project `m`) |
 | `db/schema.ts` | Skema database |
 | `db/seed.ts` | Admin + publikasi awal |
-| `scripts/import-publication.mjs` | Impor 144 halaman + 47 tabel |
-| `app/studio/[id]/page.tsx` | Dashboard publikasi & validasi |
-| `app/studio/[id]/pages/[pageId]/page.tsx` | Editor kanvas |
-| `worker/index.ts` | Worker ekspor Slidev |
-| `lib/validation.ts` | Aturan status tabel |
-| `scripts/build-push.ps1` | Build/push image lokal |
+| `lib/render.ts` | Resolusi warisan halaman → induk → template |
+| `lib/deck.ts` | Bundel deck + markdown Slidev |
+| `lib/s3.ts` | Klien S3 + `ensureBucket()` + presigned URL |
+| `components/DbPage.vue` | Renderer Slidev dari DB |
+| `scripts/import-baseline.mjs` | Impor spans/gambar/tabel ke `pages.config` |
+| `scripts/render-deck.ps1` | Render bertahap + retry (lokal) |
+| `scripts/parity-gate.py` | Gate paritas renderer DB |
+| `worker/index.ts` | Worker ekspor Slidev (retry, S3/local) |
+| `scripts/build-push.ps1` | Build/push image lokal (Docker Hub) |
 | `scripts/hub-report.mjs` | Lapor status ke hub |
 | `.env` | Rahasia lokal (ignored) |
 | `.env.example` | Template env tanpa secret |
@@ -212,18 +234,23 @@ Skrip bantu: `node scripts/deploy-easypanel.mjs` (butuh `EASYPANEL_BASE_URL`, `E
 
 - `.env`, `kcda.php`, `kcda_db.php`, dan PDF target **tidak boleh di-commit**.
 - Repo publik sudah bersih dari secret di commit saat ini, tetapi password DB lama masih perlu **dirotasi**.
-- `S3_*` disimpan hanya di `.env`/EasyPanel.
-- Jika membuat bucket/access key baru, jangan tulis di handoff atau dokumen.
+- `AUTH_SECRET` dan `S3_*` produksi hanya ada di env service EasyPanel — jangan tulis di dokumen/chat.
+- Bucket MinIO `dat-publication` bersifat privat; gunakan presigned URL.
+- Port DB produksi hanya dibuka sementara untuk migrasi, lalu ditutup.
+- Jangan pernah build image di server EasyPanel.
 
 ---
 
 ## 7. Urutan pekerjaan yang disarankan untuk sesi berikutnya
 
-1. Verifikasi ulang gate setelah perubahan renderer: `npm run export:baseline`, `npm run render:deck`, lalu `npm run parity` (sudah lulus 2026-12-11; ulangi bila `lib/render.ts`/`DbPage.vue` berubah).
-2. Uji UI studio: pohon halaman (`/studio/[id]/pages`), reorder, induk, template, editor template.
-3. Isi `S3_*` di `.env`, uji presigned upload gambar dan ekspor via S3.
-4. Selesaikan build image lokal sampai sukses dan push GHCR (catat tag/digest).
-5. Buat service `dat-publication-web`, `dat-publication-worker`, `dat-publication-db` di project `m`.
-6. Migrasi/seed/import DB produksi, deploy, cek `/api/health`.
-7. Lanjutkan Konva transform pada editor kanvas.
-8. Update STATUS/CHANGELOG, `npm run hub:report`, commit & push.
+1. **Publikasikan konten**: validasi tabel di studio lalu `publish` publikasi produksi;
+   cek `/[region]/[year]` dan `/[region]/[year]/pdf` mengembalikan PDF.
+2. **Backup**: jadwalkan backup Postgres + bucket MinIO di EasyPanel.
+3. **Uji UI studio** di produksi: pohon halaman, reorder, induk, template, editor template.
+4. **Konva transform** pada editor kanvas (drag/resize/rotate).
+5. **Test route mutasi** dengan DB nyata (paling rawan bug form↔route).
+6. **Rate limit/MFA** pada login.
+7. **Rotasi** kredensial DB lama (`kcda.php`).
+8. Setiap perubahan: `typecheck → lint → test → CHANGELOG → STATUS → npm run hub:report`, lalu commit & push.
+9. Bila `lib/render.ts`/`DbPage.vue` berubah, ulangi `npm run export:baseline && npm run render:deck && npm run parity`.
+10. Rilis berikutnya: build lokal → push Docker Hub → `updateAppSourceImage` → `deployAppService` → cek health.

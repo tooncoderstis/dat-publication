@@ -150,29 +150,36 @@ Constraint penting:
 | 3 | Aset | S3/MinIO yang sudah tersedia |
 | 4 | Auth | Email/password + RBAC |
 | 5 | Build | Hanya di PC lokal, CI tes saja |
-| 6 | Deploy | EasyPanel pull image GHCR |
+| 6 | Deploy | EasyPanel pull image Docker Hub `aasatech/dat-publication` |
 | 7 | Hub | Proyek `dat-publication` |
 
 ## 12. Status Implementasi
 
 Legenda: ✅ selesai · 🔄 sebagian · ⬜ belum.
 
+Terakhir diperbarui: 2026-12-11 (setelah deploy produksi).
+
 | Modul | Status | Keterangan |
 |---|---|---|
-| Tata kelola, dokumen, ADR, repo, CI, hub | ✅ | Repo publik, CI lulus, hub terhubung |
-| Skema database + migrasi | ✅ | 9 tabel, migrasi Drizzle |
-| Auth email/password + RBAC | ✅ | Session JWT, middleware studio/API |
-| Halaman publik + unduh PDF | ✅ | `/[region]/[year]`, hanya status published |
-| Impor baseline 144 halaman + 47 tabel | ✅ | DB lokal terisi dan tervalidasi |
+| Tata kelola, dokumen, ADR, repo, CI, hub | ✅ | Repo publik, CI lulus (typecheck/lint/test), hub terhubung |
+| Skema database + migrasi | ✅ | 9 tabel, migrasi Drizzle, diterapkan di DB lokal + produksi |
+| Auth email/password + RBAC | ✅ | Session JWT, middleware studio/API; belum ada rate limit/MFA |
+| Halaman publik + unduh PDF | ✅ | `/[region]/[year]`, hanya status `published`; PDF via presigned URL |
+| Impor baseline 144 halaman + 47 tabel | ✅ | DB lokal dan produksi terisi (144 halaman, 47 snapshot, 52 aset) |
 | Validasi tabel sebelum ekspor | ✅ | 47 lengkap, ekspor diblokir bila kosong/kurang |
 | Studio daftar/detail publikasi | ✅ | Termasuk aksi ekspor/terbitkan |
+| Pohon halaman + template + blok/slot | ✅ | `/studio/[id]/pages` (drag urutan, induk, template), editor template |
+| Renderer ekspor berbasis database | ✅ | `lib/render.ts`, `lib/deck.ts`, `components/DbPage.vue`; `DECK_SOURCE=db` default |
+| Gate paritas renderer DB | ✅ | 144/144 halaman, rata-rata selisih 0,004, maksimum 0,005 |
+| Worker ekspor Slidev | ✅ | pg-boss, retry 3×, E2E lokal + produksi berhasil (PDF 144 halaman) |
+| Build image (lokal, linux/amd64) | ✅ | `aasatech/dat-publication:v2` + `latest`, dipush ke Docker Hub |
+| Deploy EasyPanel + domain | ✅ | Project `m`: web, worker, DB; https://m-dat-publication.hgteop.easypanel.host |
+| Env S3 produksi | ✅ | Bucket MinIO `dat-publication` (dibuat otomatis via `ensureBucket()`) |
 | Editor kanvas + upload S3 | 🔄 | Editor DOM/CSS, presigned upload; Konva transform belum |
-| Template halaman (parent/child) | 🔄 | Tabel `page_templates` ada; inheritance belum diterapkan |
-| Worker ekspor Slidev | 🔄 | Kode selesai, E2E belum diuji |
-| Build image GHCR | ⬜ | Build lokal terakhir dihentikan; Dockerfile siap |
-| Deploy EasyPanel + domain | ⬜ | Project `dat-publication` kena limit; disepakati project `m` |
-| Env S3 produksi | ⬜ | Bucket siap, nilai env belum diisi |
-| Test route mutasi dengan DB | ⬜ | Test schema/validation/JWT sudah ada |
+| Publikasi konten produksi | ⬜ | Publikasi masih `draft`; belum di-`publish` |
+| Backup terjadwal (Postgres + MinIO) | ⬜ | Belum dijadwalkan |
+| Test route mutasi dengan DB | ⬜ | Test schema/render/deck/JWT ada; handler API dengan DB nyata belum |
+| Rate limit / MFA login | ⬜ | Belum ada |
 | Rotasi kredensial DB lama | ⬜ | Wajib sebelum repo dipakai lebih luas |
 
 Rincian langkah lanjutan ada di [`HANDOFF.md`](HANDOFF.md).
