@@ -64,7 +64,7 @@
     "@types/react-dom": "^19.3.0",
     "drizzle-kit": "^0.31.11",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^15.5.29",
+    "eslint-config-next": "^16.5.0",
     "playwright-chromium": "^1.65.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
