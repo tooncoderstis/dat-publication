@@ -20,6 +20,8 @@ export default function PageCanvas({
   initialBackgroundAssetId,
   blocks,
   assets,
+  inheritedBackground,
+  inheritedBlocks,
 }: {
   pageId: string
   publicationId: string
@@ -28,11 +30,15 @@ export default function PageCanvas({
   initialBackgroundAssetId: string | null
   blocks: Block[]
   assets: Asset[]
+  inheritedBackground?: { assetUrl: string | null; color: string | null; origin: string } | null
+  inheritedBlocks?: { id: string; type: string; origin: string; props: Record<string, unknown> }[]
 }) {
   const router = useRouter()
   const [title, setTitle] = useState(initialTitle)
   const [background, setBackground] = useState(
-    typeof initialConfig.background === 'string' ? initialConfig.background : '#ffffff',
+    typeof initialConfig.background === 'string'
+      ? initialConfig.background
+      : (inheritedBackground?.color ?? '#ffffff'),
   )
   const [backgroundAssetId, setBackgroundAssetId] = useState<string | null>(
     initialBackgroundAssetId,
@@ -43,6 +49,7 @@ export default function PageCanvas({
   const [uploading, setUploading] = useState(false)
 
   const bgAsset = assets.find((asset) => asset.id === backgroundAssetId)
+  const inheritedBgUrl = inheritedBackground?.assetUrl ?? null
 
   async function save() {
     setError(null)
@@ -185,11 +192,43 @@ export default function PageCanvas({
           className="canvas-page"
           style={{
             backgroundColor: background,
-            backgroundImage: bgAsset?.url ? `url(${bgAsset.url})` : undefined,
+            backgroundImage:
+              bgAsset?.url ?? (backgroundAssetId ? undefined : inheritedBgUrl)
+                ? `url(${bgAsset?.url ?? inheritedBgUrl})`
+                : undefined,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
         >
+          {(inheritedBlocks ?? []).map((block) => {
+            const props = block.props as {
+              text?: string
+              slot?: string
+              x?: number
+              y?: number
+              width?: number
+              size?: number
+            }
+            return (
+              <div
+                key={block.id}
+                className="canvas-block"
+                style={{
+                  left: `${props.x ?? 40}pt`,
+                  top: `${props.y ?? 40}pt`,
+                  width: `${props.width ?? 240}pt`,
+                  fontSize: `${props.size ?? 12}pt`,
+                  opacity: 0.55,
+                  border: '1px dashed #999',
+                }}
+                title={`warisan dari ${block.origin}`}
+              >
+                {block.type === 'placeholder'
+                  ? `[slot: ${props.slot ?? ''}]`
+                  : (props.text ?? block.type)}
+              </div>
+            )
+          })}
           {items.map((block) => {
             const props = block.props as {
               text?: string

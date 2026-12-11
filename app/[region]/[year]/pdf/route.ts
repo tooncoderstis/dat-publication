@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server'
+import { readFile } from 'node:fs/promises'
 import { and, desc, eq } from 'drizzle-orm'
 import { db } from '@/db'
 import { exportJobs, publications, regions } from '@/db/schema'
+import { resolveLocalArtifact } from '@/lib/artifact'
 import { presignDownload } from '@/lib/s3'
 
 export const dynamic = 'force-dynamic'
@@ -37,6 +39,22 @@ export async function GET(
 
   if (!job?.artifactKey) {
     return NextResponse.json({ error: 'PDF belum tersedia' }, { status: 404 })
+  }
+
+  const localPath = resolveLocalArtifact(job.artifactKey)
+  if (localPath) {
+    try {
+      const pdf = await readFile(localPath)
+      return new Response(pdf, {
+        headers: {
+          'Content-Type': 'application/pdf',
+          'Content-Disposition': `attachment; filename="${regionCode}-${numericYear}.pdf"`,
+          'Cache-Control': 'no-store',
+        },
+      })
+    } catch {
+      return NextResponse.json({ error: 'PDF lokal tidak ditemukan' }, { status: 404 })
+    }
   }
 
   const url = await presignDownload(job.artifactKey)

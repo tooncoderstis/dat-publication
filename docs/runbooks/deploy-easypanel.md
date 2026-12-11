@@ -18,7 +18,7 @@ Image dari GHCR. **Tanpa build di server.**
 3. Buat `dat-publication-db` via `createPostgresService` (simpan kredensial internal).
 4. `createAppService` untuk `dat-publication-web`:
    - source `{ type: "image", image: "ghcr.io/tooncoderstis/dat-publication:<tag>" }`
-   - env: `DATABASE_URL`, `AUTH_SECRET`, `S3_*`, `HUB_*`, `CHROMIUM_PATH=/usr/bin/chromium`.
+   - env: `DATABASE_URL`, `AUTH_SECRET`, `S3_*`, `HUB_*`, `CHROMIUM_PATH=/usr/bin/chromium`, `DECK_SOURCE=db` (default sejak gate paritas lulus; `baseline` hanya rollback). Jangan set `EXPORT_OUTPUT_DIR` di produksi (PDF harus ke S3).
 5. `createAppService` untuk `dat-publication-worker` dari image yang sama, command `npm run worker`.
 6. `createDomain` untuk web: `dat-publication.hgteop.easypanel.host`, port 3000, HTTPS.
 7. Deploy web + worker.

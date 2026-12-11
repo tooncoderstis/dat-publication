@@ -7,5 +7,6 @@
 | 0003 | Penyimpanan aset di S3/MinIO | accepted | 2026-12-10 |
 | 0004 | Autentikasi email/password + RBAC | accepted | 2026-12-10 |
 | 0005 | Ekspor PDF lewat worker Slidev | accepted | 2026-12-10 |
+| 0006 | Renderer DB murni dan gate paritas | accepted | 2026-12-11 |
 
 Gunakan `0000-template.md` untuk ADR baru. Satu ADR = satu keputusan teknis yang mengikat.

@@ -35,3 +35,7 @@ npm-debug.log*
 Thumbs.db
 
 scripts/php/kcda_db.php
+
+# deck generator runtime
+.deck/
+.deck-slides-*.md

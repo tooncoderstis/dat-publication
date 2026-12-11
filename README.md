@@ -41,9 +41,25 @@ npm run lint
 npm test
 npm run build
 npm run export        # PDF baseline (lokal)
+npm run export:baseline   # PDF baseline untuk gate paritas (dist/parity/baseline.pdf)
+npm run export:publication  # masukkan job ekspor publikasi ke antrean worker
+npm run parity        # gate paritas renderer DB vs baseline
 npm run verify        # parity terhadap PDF target
 npm run hub:report    # lapor status fase ke hub portofolio
 ```
+
+### Renderer database & gate paritas
+
+```sh
+npm run db:import:baseline   # impor konten baseline ke pages.config (144 halaman)
+DECK_SOURCE=db npm run worker # worker merender dari DB
+npm run export:baseline      # deck baseline pembanding
+npm run parity               # lulus = kandidat dalam ambang
+```
+
+`DECK_SOURCE` default `db` sejak gate paritas lulus. Lihat
+[`docs/adr/0006-renderer-db-parity.md`](docs/adr/0006-renderer-db-parity.md).
+Untuk ekspor tanpa S3, set `EXPORT_OUTPUT_DIR=dist/exports` di `.env`.
 
 ### Pipeline data baseline
 

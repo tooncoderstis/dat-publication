@@ -3,7 +3,7 @@
 Dokumen ini adalah titik masuk untuk sesi berikutnya. Baca ini dulu, lalu `STATUS.md`.
 Semua proses lokal sudah dihentikan agar PC aman dimatikan.
 
-- **Terakhir diperbarui**: 2026-12-10
+- **Terakhir diperbarui**: 2026-12-11
 - **Repo**: https://github.com/tooncoderstis/dat-publication (publik)
 - **Branch**: `main`
 - **Commit terakhir**: `6c5beea` (fix: use system chromium for worker image)
@@ -45,9 +45,21 @@ Semua proses lokal sudah dihentikan agar PC aman dimatikan.
 
 ### Worker ekspor
 
-- `worker/index.ts`: `pg-boss`, update status job, menjalankan Slidev CLI, upload PDF ke S3.
+- `worker/index.ts`: `pg-boss`, update status job, menjalankan Slidev CLI, unggah PDF ke S3 atau simpan lokal (`EXPORT_OUTPUT_DIR`).
 - Mendukung `CHROMIUM_PATH` untuk Chromium sistem (Docker).
-- **Belum diuji end-to-end** karena S3 dan job nyata belum dijalankan.
+- `DECK_SOURCE=baseline|db`: `db` membangun deck dari database (halaman, blok, template, snapshot, aset) dan menjadi **default** sejak gate paritas lulus; `baseline` tersisa sebagai rollback.
+- Diuji end-to-end lokal dengan `DECK_SOURCE=db` + `EXPORT_OUTPUT_DIR` (tanpa S3).
+- Belum diuji dengan bucket S3 nyata.
+
+### Renderer database (baru)
+
+- `scripts/import-baseline.mjs` → `npm run db:import:baseline`: menyalin spans/gambar/raster/geometri tabel dari `reference/pages.json`, `data/pdf-tables.json`, `data/table-layout.json` ke `pages.config`; seed 52 aset `ref/*` sebagai baris `assets`.
+- `lib/render.ts`: resolusi warisan halaman → induk → template, guard siklus, filler `placeholder` dari blok anak.
+- `lib/deck.ts`: bundel JSON per-job + markdown Slidev (satu slide `DbPage` per halaman).
+- `components/DbPage.vue`: renderer statis + tabel dari snapshot DB (port perilaku `StaticPage`/`TablePage`).
+- Template studio: `/studio/[id]/pages` (pohon, drag urutan, induk, template) dan `/studio/[id]/templates/[templateId]` (background + blok/slot). Blok template disimpan di `page_templates.config.blocks`.
+- Gate paritas: `scripts/parity-gate.py`, `npm run parity`. Lulus 2026-12-11 (144/144, rata-rata 0,004). `DECK_SOURCE=db` default; rollback `baseline`.
+- Render bertahap: `scripts/render-deck.ps1` + `scripts/merge-pdf.py` (retry per rentang, menggabungkan PDF).
 
 ### Verifikasi yang sudah lulus
 
@@ -66,7 +78,8 @@ CI GitHub          ✅ untuk commit 6c1386d
 
 | # | Item | Status | Catatan |
 |---|---|---|---|
-| 1 | Image GHCR | ❌ | Build lokal sempat gagal karena Playwright download; sudah diganti Chromium sistem. Build terakhir dihentikan atas permintaan pengguna. Belum ada image dipush. |
+| 1 | Gate paritas | ✅ | Lulus 2026-12-11: 144/144 halaman, rata-rata selisih 0,004, maksimum 0,005 vs baseline. `DECK_SOURCE=db` jadi default; `baseline` rollback. |
+| 2 | Image GHCR | ❌ | Build lokal sempat gagal karena Playwright download; sudah diganti Chromium sistem. Build terakhir dihentikan atas permintaan pengguna. Belum ada image dipush. |
 | 2 | Deploy EasyPanel | ❌ | `createProject dat-publication` ditolak: batas project tercapai. Pengguna memilih memakai project `m`; service belum dibuat. |
 | 3 | S3 bucket/env | ⚠️ | Pengguna menyatakan bucket + access key siap. Nilai `S3_*` belum diisi ke `.env`/EasyPanel. |
 | 4 | Worker E2E | ❌ | Butuh bucket S3 dan job nyata; belum ada PDF hasil worker. |
@@ -206,11 +219,11 @@ Skrip bantu: `node scripts/deploy-easypanel.mjs` (butuh `EASYPANEL_BASE_URL`, `E
 
 ## 7. Urutan pekerjaan yang disarankan untuk sesi berikutnya
 
-1. Nyalakan DB, jalankan `npm run dev`, pastikan login + 47 tabel lengkap.
-2. Isi `S3_*` di `.env`, uji presigned upload gambar di editor.
-3. Selesaikan build image lokal sampai sukses dan push GHCR (catat tag/digest).
-4. Buat service `dat-publication-web`, `dat-publication-worker`, `dat-publication-db` di project `m`.
-5. Migrasi/seed/import DB produksi, deploy, cek `/api/health`.
-6. Uji worker E2E (job ekspor → PDF di S3 → unduh).
-7. Lanjutkan fase 3: template inheritance + Konva transform.
+1. Verifikasi ulang gate setelah perubahan renderer: `npm run export:baseline`, `npm run render:deck`, lalu `npm run parity` (sudah lulus 2026-12-11; ulangi bila `lib/render.ts`/`DbPage.vue` berubah).
+2. Uji UI studio: pohon halaman (`/studio/[id]/pages`), reorder, induk, template, editor template.
+3. Isi `S3_*` di `.env`, uji presigned upload gambar dan ekspor via S3.
+4. Selesaikan build image lokal sampai sukses dan push GHCR (catat tag/digest).
+5. Buat service `dat-publication-web`, `dat-publication-worker`, `dat-publication-db` di project `m`.
+6. Migrasi/seed/import DB produksi, deploy, cek `/api/health`.
+7. Lanjutkan Konva transform pada editor kanvas.
 8. Update STATUS/CHANGELOG, `npm run hub:report`, commit & push.

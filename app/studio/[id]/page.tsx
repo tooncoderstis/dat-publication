@@ -108,6 +108,11 @@ export default async function PublicationStudioPage({
 
           <div className="card">
             <h2>Halaman ({pageRows.length})</h2>
+            <p style={{ marginTop: 0 }}>
+              <Link className="btn secondary" href={`/studio/${id}/pages`}>
+                Kelola pohon halaman & template
+              </Link>
+            </p>
             {pageRows.length === 0 ? (
               <div className="empty">
                 Belum ada halaman. Impor baseline 144 halaman lewat skrip impor atau tambah manual.
