@@ -5,7 +5,7 @@
 > **Jangan simpan kredensial di file ini.**
 
 - **Terakhir diperbarui**: 2026-12-13
-- **Versi produksi aktif**: `aasatech/dat-publication:v2` (Docker Hub, dibangun di PC lokal)
+- **Versi produksi aktif**: `aasatech/dat-publication:v3` (Docker Hub, dibangun di PC lokal; digest `sha256:a3082b66…`)
 - **Platform**: Next.js 15 + PostgreSQL + S3/MinIO + worker Slidev; deploy EasyPanel project `m`
 
 ## TL;DR (konteks 30 detik)
@@ -28,9 +28,9 @@ Aplikasi **sudah ter-deploy di produksi**: https://m-dat-publication.hgteop.easy
 ## Kondisi saat ini
 
 - `npm run typecheck`, `npm run lint`, `npm test` (44 test), `npm run build` lulus.
-- **Pendaftaran mandiri staf**: `/register` + `POST /api/auth/register` (`lib/users.ts`). Akun baru selalu `viewer` aktif dan langsung masuk studio; email unik → 409; password 8–72 karakter. Bisa ditutup dengan `ALLOW_REGISTRATION=false`. ADR 0008.
+- **Pendaftaran mandiri staf**: `/register` + `POST /api/auth/register` (`lib/users.ts`). Akun baru selalu `viewer` aktif dan langsung masuk studio; email unik → 409; password 8–72 karakter. Bisa ditutup dengan `ALLOW_REGISTRATION=false`. ADR 0008. **Teruji di produksi v3**: `GET /register` 200, daftar 201 + cookie sesi, email duplikat 409, input tidak valid 400 dengan pesan per field. Akun uji dibersihkan (DB produksi kembali 1 user: admin).
 - Repo publik: https://github.com/tooncoderstis/dat-publication (`main`).
-- **Produksi**: https://m-dat-publication.hgteop.easypanel.host — image `aasatech/dat-publication:v2`, project EasyPanel `m`, DB `dat-publication-db` (PostgreSQL 17), bucket MinIO `dat-publication`, worker `dat-publication-worker`. Health `200`, login admin OK, 144 halaman + 47 snapshot tabel terimpor.
+- **Produksi**: https://m-dat-publication.hgteop.easypanel.host — image `aasatech/dat-publication:v3` (web + worker, digest `sha256:a3082b66…`), project EasyPanel `m`, DB `dat-publication-db` (PostgreSQL 17), bucket MinIO `dat-publication`, worker `dat-publication-worker`. Health `200`, login admin OK, 144 halaman + 47 snapshot tabel terimpor.
 - **Ekspor E2E produksi berhasil**: job `6127c7e1` → `exports/0679b2b4-…/1796981154746.pdf` (39,7 MB, **144 halaman**, A5 420×595,9 pt) di MinIO; halaman ber-teks-kosong sama persis dengan baseline paritas (halaman raster).
 - DB lokal (Docker `dat-publication-db`, port 55432) sudah dimigrasi, seed admin, impor 144 halaman + 47 snapshot tabel + bundel baseline (`config.baseline`, 52 aset).
 - Renderer DB: `lib/render.ts` (warisan halaman→induk→template, guard siklus), `lib/deck.ts` (bundel + markdown), `components/DbPage.vue` (statis + tabel dari snapshot).

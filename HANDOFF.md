@@ -3,13 +3,13 @@
 Dokumen ini adalah titik masuk untuk sesi berikutnya. Baca ini dulu, lalu `STATUS.md`.
 Semua proses lokal sudah dihentikan agar PC aman dimatikan.
 
-- **Terakhir diperbarui**: 2026-12-11 (setelah deploy produksi)
+- **Terakhir diperbarui**: 2026-12-13 (setelah rilis v3: pendaftaran mandiri akun staf)
 - **Repo**: https://github.com/tooncoderstis/dat-publication (publik)
 - **Branch**: `main`
-- **Commit terakhir**: `b0629da` (feat(deploy): deploy produksi EasyPanel project m via image Docker Hub)
+- **Commit terakhir**: `26ea9a1` (feat(auth): form pendaftaran mandiri akun staf)
 - **Lokal**: `E:\agenthandled\aasa\dat-publication`
 - **Produksi**: https://m-dat-publication.hgteop.easypanel.host
-- **Image aktif**: `aasatech/dat-publication:v2` (Docker Hub, dibangun di PC lokal)
+- **Image aktif**: `aasatech/dat-publication:v3` (Docker Hub, dibangun di PC lokal; digest `sha256:a3082b66…`)
 - **Status rilis**: sudah live; publikasi konten masih `draft`
 
 ---
@@ -29,6 +29,7 @@ Semua proses lokal sudah dihentikan agar PC aman dimatikan.
 - Next.js 15 App Router, React 19, TypeScript, CSS global.
 - Halaman publik `/` dan `/[region]/[year]` (hanya publikasi `published`), unduh PDF `/[region]/[year]/pdf`.
 - Login email/password (`/login`), session JWT HttpOnly, middleware proteksi `/studio` dan `/api/studio`.
+- Pendaftaran mandiri staf (`/register` → `POST /api/auth/register`): akun baru selalu `viewer` aktif + auto-login; email unik 409; password 8–72; bisa ditutup dengan `ALLOW_REGISTRATION=false` (ADR 0008).
 - RBAC: `admin`, `editor`, `viewer`.
 - Studio:
   - daftar publikasi + buat publikasi,
