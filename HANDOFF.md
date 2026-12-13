@@ -3,7 +3,8 @@
 Dokumen ini adalah titik masuk untuk sesi berikutnya. Baca ini dulu, lalu `STATUS.md`.
 Semua proses lokal sudah dihentikan agar PC aman dimatikan.
 
-- **Terakhir diperbarui**: 2026-12-13 (setelah rilis v3: pendaftaran mandiri akun staf)
+- **Terakhir diperbarui**: 2026-12-13 (sesi ditutup; dev dijeda)
+- **Status**: ⏸️ dijeda — tidak ada pekerjaan setengah jalan, semua gate hijau
 - **Repo**: https://github.com/tooncoderstis/dat-publication (publik)
 - **Branch**: `main`
 - **Commit terakhir**: `26ea9a1` (feat(auth): form pendaftaran mandiri akun staf)
@@ -88,20 +89,22 @@ Health produksi    ✅ /api/health 200
 
 ---
 
-## 2. Yang sudah selesai vs belum (status per 2026-12-11)
+## 2. Yang sudah selesai vs belum (status per 2026-12-13)
 
 ### Sudah selesai
 
 | # | Item | Catatan |
 |---|---|---|
 | 1 | Gate paritas renderer DB | Lulus: 144/144 halaman, rata-rata selisih 0,004, maksimum 0,005. `DECK_SOURCE=db` default; `baseline` rollback. |
-| 2 | Build image lokal | `aasatech/dat-publication:v2` + `latest`, `linux/amd64`, dibangun & dipush dari PC (bukan server). Digest `sha256:cb66af4f…`. |
-| 3 | Deploy EasyPanel | Project `m`: `dat-publication` (web), `dat-publication-worker`, `dat-publication-db` (Postgres 17). |
+| 2 | Build image lokal | `aasatech/dat-publication:v3` + `latest`, `linux/amd64`, dibangun & dipush dari PC (bukan server). Digest `sha256:a3082b66…`. |
+| 3 | Deploy EasyPanel | Project `m`: `dat-publication` (web), `dat-publication-worker`, `dat-publication-db` (Postgres 17) — web & worker di image `v3`. |
 | 4 | Domain + HTTPS | https://m-dat-publication.hgteop.easypanel.host — `/api/health` 200. |
 | 5 | DB produksi | Migrasi + seed admin + impor 144 halaman, 47 snapshot tabel, 52 aset. |
 | 6 | S3/MinIO produksi | Bucket `dat-publication` dibuat (juga otomatis via `ensureBucket()`). |
 | 7 | Ekspor E2E produksi | Job `6127c7e1` → PDF **144 halaman** (39,7 MB) di `exports/0679b2b4-…/1796981154746.pdf`; halaman raster identik baseline. |
 | 8 | Login produksi | Admin login OK, `/api/studio/*` menolak tanpa sesi (401). |
+| 9 | Pendaftaran mandiri staf | `/register` + `POST /api/auth/register` (ADR 0008). Teruji produksi: 201 + cookie sesi, duplikat 409, input invalid 400 dengan pesan per field. Akun uji sudah dihapus. |
+| 10 | Gate kualitas | 44 test lulus, typecheck/lint/build hijau (lokal maupun di dalam image). |
 
 ### Belum selesai
 
@@ -110,10 +113,11 @@ Health produksi    ✅ /api/health 200
 | 1 | Publikasi konten | ⬜ | Publikasi produksi masih `draft`; `/kecamatan-taba-penanjung/2025/pdf` masih 404 sampai di-`publish`. |
 | 2 | Backup terjadwal | ⬜ | Postgres + bucket MinIO belum dijadwalkan. |
 | 3 | Konva transform | ⚠️ | Dependency terpasang; kanvas editor masih DOM/CSS (belum drag/rotate/resize). |
-| 4 | Test route mutasi | ⚠️ | Test schema/render/deck/JWT ada; handler API dengan DB nyata belum. |
-| 5 | Rate limit / MFA | ⬜ | Login belum punya keduanya. |
-| 6 | Rotasi kredensial DB lama | ⬜ | Password lama masih di `kcda.php` lokal (ignored). |
-| 7 | Rollback plan teruji | ⚠️ | `DECK_SOURCE=baseline` tersedia tetapi belum diuji di produksi. |
+| 4 | Test route mutasi | ⚠️ | Test schema/render/deck/JWT/register ada; handler API lain dengan DB nyata belum. |
+| 5 | Rate limit / MFA | ⬜ | Login belum punya keduanya; `/register` juga belum punya verifikasi email/captcha. |
+| 6 | Manajemen user di Studio | ⬜ | Belum ada UI admin untuk menaikkan `viewer` → `editor`/`admin` atau menonaktifkan akun. |
+| 7 | Rotasi kredensial DB lama | ⬜ | Password lama masih di `kcda.php` lokal (ignored). |
+| 8 | Rollback plan teruji | ⚠️ | `DECK_SOURCE=baseline` tersedia tetapi belum diuji di produksi. |
 
 ---
 

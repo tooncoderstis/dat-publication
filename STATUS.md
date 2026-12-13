@@ -5,6 +5,7 @@
 > **Jangan simpan kredensial di file ini.**
 
 - **Terakhir diperbarui**: 2026-12-13
+- **Status pengembangan**: ⏸️ **dijeda** (development cukup untuk saat ini). Semua gate hijau, rilis `v3` live di produksi, tidak ada proses lokal yang berjalan.
 - **Versi produksi aktif**: `aasatech/dat-publication:v3` (Docker Hub, dibangun di PC lokal; digest `sha256:a3082b66…`)
 - **Platform**: Next.js 15 + PostgreSQL + S3/MinIO + worker Slidev; deploy EasyPanel project `m`
 
@@ -19,9 +20,22 @@ Aplikasi **sudah ter-deploy di produksi**: https://m-dat-publication.hgteop.easy
 | 0 | Setup & Fondasi (dokumen, repo, CI, hub) | ✅ |
 | 1 | Skema database, auth/RBAC, storage S3 | ✅ |
 | 2 | Impor data, halaman publik, validasi | ✅ |
-| 3 | Studio: halaman, template, kanvas, aset | 🔄 |
+| 3 | Studio: halaman, template, kanvas, aset | 🔄 (sisa: Konva transform) |
 | 4 | Worker ekspor Slidev | ✅ |
 | 5 | Deploy EasyPanel & domain | ✅ |
+
+### Pekerjaan sesi 2026-12-13 — selesai
+
+| Item | Status |
+|---|---|
+| Form pendaftaran mandiri staf (`/register`, API, ADR 0008) | ✅ |
+| Test registrasi (44 test lulus) + typecheck/lint/build | ✅ |
+| Build image `v3` di PC lokal (linux/amd64) | ✅ |
+| Push Docker Hub `v3` + `latest` (digest `sha256:a3082b66…`) | ✅ |
+| Deploy web + worker EasyPanel ke `v3`, health 200 | ✅ |
+| Verifikasi registrasi di produksi (201/409/400) + bersihkan akun uji | ✅ |
+| Dokumentasi (STATUS, CHANGELOG, HANDOFF, ADR, PRD) + `hub:report` | ✅ |
+| Commit & push `main` (`26ea9a1`, `4a4556c`) | ✅ |
 
 > Fase dikerjakan: tandai 🔄 saat mulai dan ✅ saat selesai, lalu jalankan `npm run hub:report` di tiap perubahan — hub portofolio mengirim notifikasi (inbox + Web Push).
 
@@ -44,14 +58,15 @@ Aplikasi **sudah ter-deploy di produksi**: https://m-dat-publication.hgteop.easy
 
 | Item | Catatan |
 |---|---|
-| Uji ekspor E2E produksi (PDF ke MinIO) | Render 144 halaman di produksi sudah berhasil; verifikasi unggah S3 sedang berjalan |
-| Konva transform | Editor kanvas masih DOM/CSS |
+| Konva transform | Editor kanvas masih DOM/CSS (sisa Tahap 3) |
 | Rotasi password DB lokal lama | Password lama masih di `kcda.php` lokal (ignored) |
 | Test route mutasi dengan DB | Sudah ada test schema/render/deck; route handler dengan DB nyata belum |
 | Backup terjadwal | Postgres + bucket MinIO belum dijadwalkan |
 | Status publikasi | Publikasi produksi masih `draft`; publikasikan setelah validasi konten |
 | Manajemen user di Studio | Belum ada UI admin untuk menaikkan `viewer` → `editor`/`admin` atau menonaktifkan akun; sementara via SQL/seed |
 | Verifikasi email & rate limit pendaftaran | `/register` terbuka tanpa captcha/verifikasi; mitigasi sementara `ALLOW_REGISTRATION=false` |
+
+> **Dijeda 2026-12-13.** Pekerjaan terakhir (pendaftaran mandiri staf + rilis v3) sudah selesai dan terverifikasi. Item di atas adalah backlog untuk sesi berikutnya, bukan pekerjaan setengah jalan. Tahap 3 tetap 🔄 hanya karena Konva transform belum dikerjakan.
 
 ## Cara menjalankan & menguji
 
