@@ -25,9 +25,12 @@ export default async function SiteHeader() {
               </form>
             </>
           ) : (
-            <Link className="btn" href="/login">
-              Masuk Studio
-            </Link>
+            <>
+              <Link href="/register">Daftar</Link>
+              <Link className="btn" href="/login">
+                Masuk Studio
+              </Link>
+            </>
           )}
         </nav>
       </div>

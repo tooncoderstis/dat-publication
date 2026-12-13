@@ -163,7 +163,7 @@ Terakhir diperbarui: 2026-12-11 (setelah deploy produksi).
 |---|---|---|
 | Tata kelola, dokumen, ADR, repo, CI, hub | ✅ | Repo publik, CI lulus (typecheck/lint/test), hub terhubung |
 | Skema database + migrasi | ✅ | 9 tabel, migrasi Drizzle, diterapkan di DB lokal + produksi |
-| Auth email/password + RBAC | ✅ | Session JWT, middleware studio/API; belum ada rate limit/MFA |
+| Auth email/password + RBAC | ✅ | Session JWT, middleware studio/API; pendaftaran mandiri staf (`/register`, default `viewer`) lewat ADR 0008; belum ada rate limit/MFA |
 | Halaman publik + unduh PDF | ✅ | `/[region]/[year]`, hanya status `published`; PDF via presigned URL |
 | Impor baseline 144 halaman + 47 tabel | ✅ | DB lokal dan produksi terisi (144 halaman, 47 snapshot, 52 aset) |
 | Validasi tabel sebelum ekspor | ✅ | 47 lengkap, ekspor diblokir bila kosong/kurang |

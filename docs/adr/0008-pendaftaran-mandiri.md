@@ -1,0 +1,21 @@
+# ADR 0008 — Pendaftaran Mandiri Akun Staf
+
+- **Status**: accepted
+- **Tanggal**: 2026-12-13
+- **Konteks**: Hanya ada akun admin dari `db/seed.ts`. Menambah staf berarti admin harus membuat hash password manual di DB. Tim kecil (BPS kecamatan) butuh jalur daftar mandiri yang sederhana, tanpa infrastruktur email.
+- **Keputusan**:
+  - Halaman publik `/register` + `POST /api/auth/register` (route di luar middleware, publik).
+  - Akun baru selalu `role = 'viewer'` dan `active = true`; `role`/`active` dari body **diabaikan** sehingga tidak ada eskalasi hak akses lewat payload.
+  - Setelah daftar, sesi langsung dibuat (auto-login) lewat `login()` yang sudah ada.
+  - Password: min 8, maks 72 karakter (bcryptjs memotong di 72 byte), hash bcrypt cost 12 — sama dengan seed.
+  - Email unik ditegakkan di DB; error Postgres `23505` dipetakan ke HTTP 409 agar tidak 500 saat race. Drizzle membungkus error driver (`DrizzleQueryError`), jadi pemeriksaan menelusuri rantai `cause` dan memverifikasi nama constraint `users_email_unique` — pelanggaran unik dari indeks lain tetap 500.
+  - Flag env `ALLOW_REGISTRATION` (default aktif, `false` menutup pendaftaran tanpa perubahan kode). Route membalas 403 dan `/register` menampilkan halaman "Pendaftaran ditutup".
+- **Alternatif**:
+  - Undangan berbasis email dari admin: lebih aman, tetapi butuh SMTP/penyedia email dan tabel undangan.
+  - Akun nonaktif sampai disetujui admin: aman, tetapi menambah langkah manual dan form status admin yang belum ada.
+  - Daftar hanya domain instansi (`@bps.go.id`): cepat, tetapi mengunci kolaborator non-ASN.
+- **Konsekuensi**:
+  - Belum ada verifikasi email, captcha, maupun rate limit — siapa pun yang tahu URL dapat membuat akun viewer. Mitigasi: `ALLOW_REGISTRATION=false`, dan viewer tidak bisa mengakses `/api/studio` (middleware 403).
+  - Enumerasi email mungkin: pesan 409 eksplisit ("Email sudah terdaftar"). Dapat diganti pesan generik bila perlu.
+  - Belum ada UI manajemen user untuk menaikkan `viewer` → `editor`/`admin`; sementara lewat SQL/seed. Dicatat sebagai backlog.
+  - Session tidak memuat status aktif terkini; menonaktifkan user baru berlaku setelah cookie kedaluwarsa (7 hari) atau logout.

@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs'
 import { db } from '@/db'
 import { users } from '@/db/schema'
 import { sessionCookie, signSession, verifySession, type Role, type SessionUser } from './jwt'
+import { DuplicateEmailError, isDuplicateEmailError } from './users'
 
 export async function getSession(): Promise<SessionUser | null> {
   const store = await cookies()
@@ -34,6 +35,27 @@ export async function login(email: string, password: string) {
   const store = await cookies()
   store.set(sessionCookie.name, session, sessionCookie.options)
   return user
+}
+
+export async function registerUser(input: { name: string; email: string; password: string }) {
+  const passwordHash = await bcrypt.hash(input.password, 12)
+  try {
+    const [user] = await db
+      .insert(users)
+      .values({
+        name: input.name,
+        email: input.email.toLowerCase(),
+        passwordHash,
+        // Role & status tidak pernah berasal dari input pengguna.
+        role: 'viewer',
+        active: true,
+      })
+      .returning()
+    return user
+  } catch (error) {
+    if (isDuplicateEmailError(error)) throw new DuplicateEmailError()
+    throw error
+  }
 }
 
 export async function logout() {

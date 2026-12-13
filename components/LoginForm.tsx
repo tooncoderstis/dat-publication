@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 
 export default function LoginForm() {
@@ -65,6 +66,9 @@ export default function LoginForm() {
       <button className="btn" type="submit" disabled={pending}>
         {pending ? 'Memproses…' : 'Masuk'}
       </button>
+      <p className="muted" style={{ marginBottom: 0 }}>
+        Belum punya akun? <Link href="/register">Daftar</Link>
+      </p>
     </form>
   )
 }

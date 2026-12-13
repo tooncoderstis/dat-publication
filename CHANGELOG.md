@@ -8,6 +8,7 @@ dan [Semantic Versioning](https://semver.org/lang/id/).
 
 ### Added
 
+- Pendaftaran mandiri akun staf: halaman `/register`, `components/RegisterForm.tsx`, dan `POST /api/auth/register` (`lib/users.ts`). Akun baru selalu `viewer` aktif, langsung membuat sesi (auto-login), email unik → 409, password min 8 / maks 72 (batas bcrypt). Dapat ditutup lewat `ALLOW_REGISTRATION=false`. Tautan "Daftar" ditambahkan di halaman masuk dan header situs. ADR 0008.
 - Deploy produksi EasyPanel (project `m`): service `dat-publication` (web), `dat-publication-worker` (ekspor), dan `dat-publication-db` (PostgreSQL 17), domain `https://m-dat-publication.hgteop.easypanel.host`. Image `aasatech/dat-publication`, dibangun & dipush dari PC lokal.
 - `ensureBucket()` di `lib/s3.ts`: bucket MinIO dibuat otomatis saat unggah/presign pertama (worker juga memeriksanya ketika start), sehingga ekspor pertama tidak gagal `NoSuchBucket`.
 - Retry ekspor di worker (maks. 3 percobaan) selaras dengan `scripts/render-deck.ps1`.
